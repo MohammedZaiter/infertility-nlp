@@ -1,0 +1,75 @@
+{
+  "n_comments": 2421,
+  "backend": "transformer",
+  "sentiment_distribution": {
+    "positive": 0.342,
+    "negative": 0.3358,
+    "neutral": 0.309,
+    "unclear": 0.0132
+  },
+  "language_distribution": {
+    "en": 1400,
+    "ar": 961,
+    "und": 60
+  },
+  "agreement": [
+    {
+      "model": "main:transformer",
+      "task": "comment_sentiment",
+      "n": 242,
+      "accuracy": 0.6942148760330579,
+      "macro_f1": 0.5211030449687437,
+      "macro_f1_lo": 0.4805213986155035,
+      "macro_f1_hi": 0.5632596824285917,
+      "kappa": 0.5461503370672613
+    },
+    {
+      "model": "baseline:lexicon",
+      "task": "comment_sentiment",
+      "n": 242,
+      "accuracy": 0.6198347107438017,
+      "macro_f1": 0.3876881077716291,
+      "macro_f1_lo": 0.34296726492474483,
+      "macro_f1_hi": 0.43131324856970427,
+      "kappa": 0.38434311312667646
+    },
+    {
+      "model": "baseline:vader",
+      "task": "comment_sentiment",
+      "n": 242,
+      "accuracy": 0.5578512396694215,
+      "macro_f1": 0.39863424262545594,
+      "macro_f1_lo": 0.35015250959801264,
+      "macro_f1_hi": 0.4497224190038459,
+      "kappa": 0.3055488508059109
+    }
+  ],
+  "agreement_by_language": [
+    {
+      "language": "ar",
+      "model": "main:transformer",
+      "task": "comment_sentiment",
+      "n": 91,
+      "accuracy": 0.5934065934065934,
+      "macro_f1": 0.6051176277164978,
+      "macro_f1_lo": 0.5003871668115853,
+      "macro_f1_hi": 0.6910382616925429,
+      "kappa": 0.40078305748353793
+    },
+    {
+      "language": "en",
+      "model": "main:transformer",
+      "task": "comment_sentiment",
+      "n": 146,
+      "accuracy": 0.773972602739726,
+      "macro_f1": 0.5726599376854046,
+      "macro_f1_lo": 0.5149734069307907,
+      "macro_f1_hi": 0.6199402855347659,
+      "kappa": 0.6550193326650435
+    }
+  ],
+  "validation_n": 242,
+  "validation_label_source": {
+    "ai": 242
+  }
+}

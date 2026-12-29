@@ -1,0 +1,55 @@
+label,precision,recall,f1-score,support,model,task
+emotional_support,0.0,0.0,0.0,2.0,majority,content_type
+humor_entertainment,0.0,0.0,0.0,1.0,majority,content_type
+lifestyle_tips,0.0,0.0,0.0,1.0,majority,content_type
+medical_education,0.42105263157894735,1.0,0.5925925925925926,16.0,majority,content_type
+personal_story,0.0,0.0,0.0,16.0,majority,content_type
+promotion,0.0,0.0,0.0,2.0,majority,content_type
+accuracy,0.42105263157894735,0.42105263157894735,0.42105263157894735,0.42105263157894735,majority,content_type
+macro avg,0.07017543859649122,0.16666666666666666,0.09876543209876543,38.0,majority,content_type
+weighted avg,0.1772853185595568,0.42105263157894735,0.24951267056530213,38.0,majority,content_type
+emotional_support,0.0,0.0,0.0,2.0,keyword,content_type
+humor_entertainment,0.0,0.0,0.0,1.0,keyword,content_type
+lifestyle_tips,1.0,1.0,1.0,1.0,keyword,content_type
+medical_education,0.45454545454545453,0.9375,0.6122448979591837,16.0,keyword,content_type
+personal_story,1.0,0.125,0.2222222222222222,16.0,keyword,content_type
+promotion,0.0,0.0,0.0,2.0,keyword,content_type
+accuracy,0.47368421052631576,0.47368421052631576,0.47368421052631576,0.47368421052631576,keyword,content_type
+macro avg,0.4090909090909091,0.34375,0.3057445200302343,38.0,keyword,content_type
+weighted avg,0.6387559808612441,0.47368421052631576,0.3776703663921709,38.0,keyword,content_type
+emotional_support,0.5,0.5,0.5,2.0,tfidf_lr,content_type
+humor_entertainment,0.0,0.0,0.0,1.0,tfidf_lr,content_type
+lifestyle_tips,0.0,0.0,0.0,1.0,tfidf_lr,content_type
+medical_education,0.7777777777777778,0.875,0.8235294117647058,16.0,tfidf_lr,content_type
+personal_story,0.7777777777777778,0.875,0.8235294117647058,16.0,tfidf_lr,content_type
+promotion,0.0,0.0,0.0,2.0,tfidf_lr,content_type
+accuracy,0.7631578947368421,0.7631578947368421,0.7631578947368421,0.7631578947368421,tfidf_lr,content_type
+macro avg,0.34259259259259256,0.375,0.35784313725490197,38.0,tfidf_lr,content_type
+weighted avg,0.6812865497076024,0.7631578947368421,0.7198142414860681,38.0,tfidf_lr,content_type
+emotional_support,0.3333333333333333,0.5,0.4,2.0,encoder,content_type
+humor_entertainment,0.0,0.0,0.0,1.0,encoder,content_type
+lifestyle_tips,0.0,0.0,0.0,1.0,encoder,content_type
+medical_education,0.75,0.9375,0.8333333333333334,16.0,encoder,content_type
+personal_story,0.9230769230769231,0.75,0.8275862068965517,16.0,encoder,content_type
+promotion,0.0,0.0,0.0,2.0,encoder,content_type
+accuracy,0.7368421052631579,0.7368421052631579,0.7368421052631579,0.7368421052631579,encoder,content_type
+macro avg,0.3344017094017094,0.3645833333333333,0.34348659003831417,38.0,encoder,content_type
+weighted avg,0.7219973009446694,0.7368421052631579,0.7203871748336358,38.0,encoder,content_type
+emotional_support,0.0,0.0,0.0,2.0,llm_fewshot,content_type
+humor_entertainment,0.0,0.0,0.0,1.0,llm_fewshot,content_type
+lifestyle_tips,0.0,0.0,0.0,1.0,llm_fewshot,content_type
+medical_education,1.0,0.125,0.2222222222222222,16.0,llm_fewshot,content_type
+personal_story,0.0,0.0,0.0,16.0,llm_fewshot,content_type
+promotion,0.05555555555555555,1.0,0.10526315789473684,2.0,llm_fewshot,content_type
+accuracy,0.10526315789473684,0.10526315789473684,0.10526315789473684,0.10526315789473684,llm_fewshot,content_type
+macro avg,0.17592592592592593,0.1875,0.05458089668615984,38.0,llm_fewshot,content_type
+weighted avg,0.4239766081871345,0.10526315789473684,0.09910741766697444,38.0,llm_fewshot,content_type
+emotional_support,0.0,0.0,0.0,2.0,llm_lora,content_type
+humor_entertainment,1.0,1.0,1.0,1.0,llm_lora,content_type
+lifestyle_tips,0.5,1.0,0.6666666666666666,1.0,llm_lora,content_type
+medical_education,0.8421052631578947,1.0,0.9142857142857143,16.0,llm_lora,content_type
+personal_story,0.9285714285714286,0.8125,0.8666666666666667,16.0,llm_lora,content_type
+promotion,1.0,0.5,0.6666666666666666,2.0,llm_lora,content_type
+accuracy,0.8421052631578947,0.8421052631578947,0.8421052631578947,0.8421052631578947,llm_lora,content_type
+macro avg,0.711779448621554,0.71875,0.6857142857142856,38.0,llm_lora,content_type
+weighted avg,0.8376533438860309,0.8421052631578947,0.8288220551378446,38.0,llm_lora,content_type

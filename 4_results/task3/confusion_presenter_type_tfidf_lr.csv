@@ -1,0 +1,6 @@
+gold,clinic_brand,coach,doctor,other,patient
+clinic_brand,0,0,1,0,0
+coach,0,0,0,0,1
+doctor,0,0,11,0,1
+other,0,1,2,0,2
+patient,0,0,3,0,16

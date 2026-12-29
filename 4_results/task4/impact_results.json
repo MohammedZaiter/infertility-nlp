@@ -1,0 +1,358 @@
+{
+  "n_videos": 246,
+  "n_videos_with_min_comments": 205,
+  "q1": {
+    "question": "Do emotional-support videos attract more supportive audiences than cognitive/educational ones?",
+    "contrast": {
+      "outcome": "net_support",
+      "group_a": "emotional (not cognitive)",
+      "group_b": "cognitive (not emotional)",
+      "n_a": 80,
+      "n_b": 89,
+      "mean_a": 0.13918876262626262,
+      "mean_b": -0.1398507547383952,
+      "median_a": 0.08333333333333333,
+      "median_b": -0.16666666666666666,
+      "mean_diff": 0.2790395173646578,
+      "diff_ci_lo": 0.16063260767790263,
+      "diff_ci_hi": 0.3950089155246283,
+      "cliffs_delta": 0.3419943820224719,
+      "mannwhitney_p": 0.0001238418632096129
+    },
+    "contrast_share_negative": {
+      "outcome": "share_negative",
+      "group_a": "emotional",
+      "group_b": "cognitive",
+      "n_a": 80,
+      "n_b": 89,
+      "mean_a": 0.3085227272727272,
+      "mean_b": 0.3780785381908977,
+      "median_a": 0.25,
+      "median_b": 0.36363636363636365,
+      "mean_diff": -0.06955581091817048,
+      "diff_ci_lo": -0.13131567607252295,
+      "diff_ci_hi": -0.0027292056803995533,
+      "cliffs_delta": -0.18946629213483146,
+      "mannwhitney_p": 0.032896550606695434
+    },
+    "regression": {
+      "formula": "net_support ~ need_emotional + need_cognitive + need_behavioural + need_relational + C(presenter_type) + log_views + C(language)",
+      "term": "need_emotional",
+      "coef": 0.03347751648061019,
+      "ci_lo": -0.15113239136691847,
+      "ci_hi": 0.21808742432813888,
+      "p": 0.7222722365961098,
+      "n": 204,
+      "r2": 0.23925728790502998
+    },
+    "regression_cognitive": {
+      "formula": "net_support ~ need_emotional + need_cognitive + need_behavioural + need_relational + C(presenter_type) + log_views + C(language)",
+      "term": "need_cognitive",
+      "coef": 0.0012287867172710576,
+      "ci_lo": -0.16247172160345713,
+      "ci_hi": 0.16492929503799925,
+      "p": 0.9882618686213045,
+      "n": 204,
+      "r2": 0.23925728790502998
+    }
+  },
+  "q2": {
+    "question": "Does lower-quality (misleading) content get more engagement than accurate content?",
+    "n_misleading": 21,
+    "n_accurate": 105,
+    "contrast_log_views": {
+      "outcome": "log_views",
+      "group_a": "misleading",
+      "group_b": "accurate",
+      "n_a": 21,
+      "n_b": 105,
+      "mean_a": 12.127106800796712,
+      "mean_b": 10.994124361475002,
+      "median_a": 12.132969552931216,
+      "median_b": 11.39640288460621,
+      "mean_diff": 1.1329824393217098,
+      "diff_ci_lo": 0.3585687613103581,
+      "diff_ci_hi": 1.925508686361396,
+      "cliffs_delta": 0.28888888888888886,
+      "mannwhitney_p": 0.037371897021376575
+    },
+    "contrast_engagement_rate": {
+      "outcome": "engagement_rate",
+      "group_a": "misleading",
+      "group_b": "accurate",
+      "n_a": 21,
+      "n_b": 105,
+      "mean_a": 0.05170073472137467,
+      "mean_b": 0.031206890980123893,
+      "median_a": 0.039228028503562946,
+      "median_b": 0.021666666666666667,
+      "mean_diff": 0.02049384374125078,
+      "diff_ci_lo": 0.00440592059841666,
+      "diff_ci_hi": 0.038436380191650465,
+      "cliffs_delta": 0.3596371882086168,
+      "mannwhitney_p": 0.009534587385866525
+    },
+    "contrast_share_negative": {
+      "outcome": "share_negative",
+      "group_a": "misleading",
+      "group_b": "accurate",
+      "n_a": 21,
+      "n_b": 79,
+      "mean_a": 0.3256613756613757,
+      "mean_b": 0.39200549801815626,
+      "median_a": 0.3333333333333333,
+      "median_b": 0.4166666666666667,
+      "mean_diff": -0.06634412235678055,
+      "diff_ci_lo": -0.13864826687611495,
+      "diff_ci_hi": 0.004898727327524658,
+      "cliffs_delta": -0.19228450874020495,
+      "mannwhitney_p": 0.1759915512097724
+    },
+    "regression_log_views": {
+      "formula": "log_views ~ misleading + C(content_type) + C(presenter_type) + C(language)",
+      "term": "misleading",
+      "coef": 0.28849589891378796,
+      "ci_lo": -1.047788600609628,
+      "ci_hi": 1.624780398437204,
+      "p": 0.6721897629791609,
+      "n": 125,
+      "r2": 0.18230526769560484
+    },
+    "regression_engagement": {
+      "formula": "engagement_rate ~ misleading + C(content_type) + C(presenter_type)",
+      "term": "misleading",
+      "coef": 0.0008027233290875879,
+      "ci_lo": -0.02098643893412991,
+      "ci_hi": 0.022591885592305086,
+      "p": 0.942437949724798,
+      "n": 125,
+      "r2": 0.29448402287627773
+    }
+  },
+  "q3": {
+    "question": "Do doctors and patients get measurably different reception for the same need type?",
+    "by_need": {
+      "behavioural": {
+        "outcome": "net_support",
+        "group_a": "doctor",
+        "group_b": "patient",
+        "n_a": 5,
+        "n_b": 14,
+        "mean_a": -0.20555555555555555,
+        "mean_b": 0.14047619047619045,
+        "median_a": -0.1111111111111111,
+        "median_b": 0.08333333333333333,
+        "mean_diff": -0.346031746031746,
+        "diff_ci_lo": -0.5893055555555556,
+        "diff_ci_hi": -0.12853174603174625,
+        "cliffs_delta": -0.7714285714285715,
+        "mannwhitney_p": 0.013521685674075488
+      },
+      "relational": {
+        "outcome": "net_support",
+        "group_a": "doctor",
+        "group_b": "patient",
+        "n_a": 12,
+        "n_b": 15,
+        "mean_a": -0.24537037037037035,
+        "mean_b": 0.11888888888888889,
+        "median_a": -0.2727272727272727,
+        "median_b": 0.16666666666666666,
+        "mean_diff": -0.3642592592592592,
+        "diff_ci_lo": -0.5631479377104376,
+        "diff_ci_hi": -0.14765067340067353,
+        "cliffs_delta": -0.6555555555555556,
+        "mannwhitney_p": 0.004228045608636295
+      },
+      "emotional": {
+        "outcome": "net_support",
+        "group_a": "doctor",
+        "group_b": "patient",
+        "n_a": 10,
+        "n_b": 70,
+        "mean_a": -0.14671717171717172,
+        "mean_b": 0.19098484848484848,
+        "median_a": -0.25,
+        "median_b": 0.16666666666666666,
+        "mean_diff": -0.3377020202020202,
+        "diff_ci_lo": -0.5708246753246753,
+        "diff_ci_hi": -0.08066477272727293,
+        "cliffs_delta": -0.43,
+        "mannwhitney_p": 0.028713161392860287
+      },
+      "cognitive": {
+        "outcome": "net_support",
+        "group_a": "doctor",
+        "group_b": "patient",
+        "n_a": 50,
+        "n_b": 25,
+        "mean_a": -0.22582323232323234,
+        "mean_b": 0.15666666666666665,
+        "median_a": -0.25,
+        "median_b": 0.16666666666666666,
+        "mean_diff": -0.382489898989899,
+        "diff_ci_lo": -0.518233207070707,
+        "diff_ci_hi": -0.2374027777777779,
+        "cliffs_delta": -0.6608,
+        "mannwhitney_p": 3.3877525873415458e-06
+      }
+    },
+    "interaction_cognitive": {
+      "formula": "net_support ~ is_doctor * need_cognitive + log_views + C(language)",
+      "term": "is_doctor:need_cognitive",
+      "coef": 0.1170119610384518,
+      "ci_lo": -0.10964826744952949,
+      "ci_hi": 0.3436721895264331,
+      "p": 0.3116243849586634,
+      "n": 156,
+      "r2": 0.2725186946620669
+    },
+    "overall": {
+      "outcome": "net_support",
+      "group_a": "doctor",
+      "group_b": "patient",
+      "n_a": 60,
+      "n_b": 97,
+      "mean_a": -0.23902777777777776,
+      "mean_b": 0.19435332708528588,
+      "median_a": -0.25,
+      "median_b": 0.16666666666666666,
+      "mean_diff": -0.43338110486306364,
+      "diff_ci_lo": -0.5364567550505052,
+      "diff_ci_hi": -0.3231031925787081,
+      "cliffs_delta": -0.5986254295532646,
+      "mannwhitney_p": 2.949427560411609e-10
+    },
+    "by_language": {
+      "ar": {
+        "outcome": "net_support",
+        "group_a": "doctor",
+        "group_b": "patient",
+        "n_a": 50,
+        "n_b": 11,
+        "mean_a": -0.25016666666666665,
+        "mean_b": -0.02272727272727272,
+        "median_a": -0.2727272727272727,
+        "median_b": -0.08333333333333333,
+        "mean_diff": -0.22743939393939394,
+        "diff_ci_lo": -0.4726292929292929,
+        "diff_ci_hi": 0.018363383838383745,
+        "cliffs_delta": -0.34363636363636363,
+        "mannwhitney_p": 0.07706168689110414
+      },
+      "en": {
+        "outcome": "net_support",
+        "group_a": "doctor",
+        "group_b": "patient",
+        "n_a": 10,
+        "n_b": 85,
+        "mean_a": -0.18333333333333332,
+        "mean_b": 0.22375222816399287,
+        "median_a": -0.20833333333333331,
+        "median_b": 0.16666666666666666,
+        "mean_diff": -0.4070855614973262,
+        "diff_ci_lo": -0.541694073083779,
+        "diff_ci_hi": -0.2744852941176472,
+        "cliffs_delta": -0.6152941176470588,
+        "mannwhitney_p": 0.0015132815650795665
+      }
+    },
+    "adjusted_doctor": {
+      "formula": "net_support ~ is_doctor + need_cognitive + need_emotional + log_views + C(language)",
+      "term": "is_doctor",
+      "coef": -0.297894909184259,
+      "ci_lo": -0.46870618866865443,
+      "ci_hi": -0.12708362969986356,
+      "p": 0.0006304195079334526,
+      "n": 156,
+      "r2": 0.2700306773986789
+    }
+  },
+  "q4": {
+    "question": "Which needs are highly expressed in comments but under-addressed by creators?",
+    "table": [
+      {
+        "need": "behavioural",
+        "comment_expression_rate": 0.021891780256092525,
+        "creator_coverage_rate": 0.15853658536585366,
+        "gap_ratio": 0.13808661392304517,
+        "gap_ratio_ci_lo": 0.08677155653570749,
+        "gap_ratio_ci_hi": 0.21160370325107042,
+        "share_of_need_comments": 0.09185441941074524,
+        "share_of_creator_coverage": 0.12380952380952383,
+        "relative_gap": 0.741901079856019
+      },
+      {
+        "need": "relational",
+        "comment_expression_rate": 0.05617513424204874,
+        "creator_coverage_rate": 0.15447154471544716,
+        "gap_ratio": 0.36366007956694707,
+        "gap_ratio_ci_lo": 0.2686272095777561,
+        "gap_ratio_ci_hi": 0.5159452388323996,
+        "share_of_need_comments": 0.23570190641247835,
+        "share_of_creator_coverage": 0.12063492063492066,
+        "relative_gap": 1.9538447505244911
+      },
+      {
+        "need": "emotional",
+        "comment_expression_rate": 0.08343659644774887,
+        "creator_coverage_rate": 0.4268292682926829,
+        "gap_ratio": 0.19548002596329736,
+        "gap_ratio_ci_lo": 0.14930441518499138,
+        "gap_ratio_ci_hi": 0.24731824148434045,
+        "share_of_need_comments": 0.35008665511265163,
+        "share_of_creator_coverage": 0.33333333333333337,
+        "relative_gap": 1.0502599653379547
+      },
+      {
+        "need": "cognitive",
+        "comment_expression_rate": 0.0768277571251549,
+        "creator_coverage_rate": 0.540650406504065,
+        "gap_ratio": 0.142102468066076,
+        "gap_ratio_ci_lo": 0.1167440290424353,
+        "gap_ratio_ci_hi": 0.17118690113059773,
+        "share_of_need_comments": 0.3223570190641248,
+        "share_of_creator_coverage": 0.4222222222222223,
+        "relative_gap": 0.7634771504150323
+      }
+    ],
+    "most_under_addressed": "relational"
+  },
+  "multiple_testing": {
+    "q1_net_support_emotional_vs_cognitive": {
+      "p": 0.0001238418632096129,
+      "p_bh": 0.00043344652123364515,
+      "significant_bh_0.05": true
+    },
+    "q1_regression_need_emotional": {
+      "p": 0.7222722365961098,
+      "p_bh": 0.7222722365961098,
+      "significant_bh_0.05": false
+    },
+    "q2_log_views_misleading": {
+      "p": 0.037371897021376575,
+      "p_bh": 0.06540081978740901,
+      "significant_bh_0.05": false
+    },
+    "q2_regression_log_views": {
+      "p": 0.6721897629791609,
+      "p_bh": 0.7222722365961098,
+      "significant_bh_0.05": false
+    },
+    "q3_doctor_vs_patient_cognitive": {
+      "p": 3.3877525873415458e-06,
+      "p_bh": 2.3714268111390823e-05,
+      "significant_bh_0.05": true
+    },
+    "q3_interaction": {
+      "p": 0.3116243849586634,
+      "p_bh": 0.43627413894212874,
+      "significant_bh_0.05": false
+    },
+    "q3_doctor_adjusted_for_language": {
+      "p": 0.0006304195079334526,
+      "p_bh": 0.0014709788518447228,
+      "significant_bh_0.05": true
+    }
+  }
+}

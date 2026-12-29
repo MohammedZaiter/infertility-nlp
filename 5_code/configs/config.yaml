@@ -1,0 +1,92 @@
+# Infertility-on-TikTok NLP pipeline — main configuration.
+# Every stage reads this file; override any value with --set key.sub=value on the CLI.
+
+seed: 42
+
+paths:
+  raw_dir: data/raw                 # put the team's files here (videos.csv / gold_labels.csv)
+  interim_dir: data/interim
+  processed_dir: data/processed
+  annotation_dir: data/annotation   # hand-label sheets (exported + filled in)
+  media_dir: data/media             # video / audio files, one per post_id (Task 2)
+  models_dir: models
+  outputs_dir: outputs
+  knowledge_dir: knowledge
+
+data:
+  # Input files. CSV, XLSX, JSON and JSONL are all accepted.
+  videos_file: videos.csv
+  gold_file: gold_labels.csv
+  # Map the team's column names onto the pipeline's canonical names (only list the ones that differ).
+  column_map: {}
+  #   "Post ID": post_id
+  #   "Content Type": content_type
+  #   "Presenter": presenter_type
+
+split:
+  test_size: 0.15
+  val_size: 0.15
+  stratify_on: content_type        # the split is fixed once and saved to data/processed/splits.csv
+
+labels:
+  # Used for the synthetic demo only. On real data the label sets are read from the gold file.
+  content_type:
+    - medical_education
+    - personal_story
+    - emotional_support
+    - promotion
+    - lifestyle_tips
+    - humor_entertainment
+  presenter_type:
+    - patient
+    - doctor
+    - coach
+    - clinic_brand
+    - other
+  eshre_needs: [behavioural, relational, emotional, cognitive]
+  emotions: [grief, hope, anxiety, coping]
+  journey: [before_treatment, during_treatment, after_treatment, not_applicable]
+  sentiment: [positive, neutral, negative, unclear]
+
+task1:
+  apify_actor: clockworks/tiktok-comments-scraper
+  comments_per_post: 200
+  max_replies_per_comment: 20
+  sentiment_backend: auto           # auto | transformer | lexicon | vader
+  en_model: cardiffnlp/twitter-roberta-base-sentiment-latest
+  ar_sentiment_model: CAMeL-Lab/bert-base-arabic-camelbert-da-sentiment
+  unclear_min_chars: 2
+  validation_fraction: 0.10
+
+task2:
+  whisper_model: large-v3
+  compute_type: int8                # float16 on GPU
+  device: auto
+  speech_ratio_threshold: 0.20      # below this share of speech frames the video is "music/no speech"
+  low_confidence_logprob: -1.0
+  max_no_speech_prob: 0.6
+  max_compression_ratio: 2.4
+  ocr: false
+
+task3:
+  input_fields: [caption, bio, transcript]   # ETHICS: text only. Transcript last: long ones are cut, not the bio
+  encoder_model: distilroberta-base          # use xlm-roberta-base for mixed Arabic/English data
+  encoder_epochs: 6
+  encoder_lr: 3.0e-5
+  encoder_batch_size: 16
+  max_length: 256
+  llm_model: Qwen/Qwen2.5-0.5B-Instruct      # Qwen2.5-1.5B/3B-Instruct on a GPU
+  llm_use_4bit: false                        # true = QLoRA (needs CUDA + bitsandbytes)
+  llm_epochs: 3
+  llm_lr: 2.0e-4
+  lora_r: 16
+  lora_alpha: 32
+  lora_dropout: 0.05
+  few_shot_k: 2                              # examples per class in the few-shot prompt
+  llm_max_eval: 0                            # 0 = whole test set; set e.g. 60 for a quick CPU run
+  bootstrap_iterations: 1000
+
+task4:
+  gold_sample_size: 150                      # videos hand-labelled for the feature extractors
+  min_comments_for_analysis: 5
+  rag_top_k: 3

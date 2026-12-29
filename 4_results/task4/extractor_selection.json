@@ -1,0 +1,12 @@
+{
+  "need_behavioural": "rules",
+  "need_relational": "supervised",
+  "need_emotional": "supervised",
+  "need_cognitive": "supervised",
+  "emo_grief": "supervised",
+  "emo_hope": "supervised",
+  "emo_anxiety": "rules",
+  "emo_coping": "rules",
+  "journey_stage": "supervised",
+  "claim_credibility": "supervised"
+}

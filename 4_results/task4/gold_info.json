@@ -1,0 +1,7 @@
+{
+  "n_train": 85,
+  "n_test": 65,
+  "label_source": {
+    "ai": 150
+  }
+}

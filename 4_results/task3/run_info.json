@@ -1,0 +1,162 @@
+{
+ "content_type": {
+  "labels": [
+   "emotional_support",
+   "humor_entertainment",
+   "lifestyle_tips",
+   "medical_education",
+   "personal_story",
+   "promotion"
+  ],
+  "n_train": 171,
+  "n_val": 37,
+  "n_test": 38,
+  "tfidf_C": 10.0,
+  "encoder_history": [
+   {
+    "epoch": 1,
+    "train_loss": 1.7871248422310366,
+    "val_macro_f1": 0.09615384615384615
+   },
+   {
+    "epoch": 2,
+    "train_loss": 1.6388242391117833,
+    "val_macro_f1": 0.16595744680851063
+   },
+   {
+    "epoch": 3,
+    "train_loss": 1.5421181812620999,
+    "val_macro_f1": 0.22777777777777777
+   },
+   {
+    "epoch": 4,
+    "train_loss": 1.449405014166358,
+    "val_macro_f1": 0.23870573870573872
+   },
+   {
+    "epoch": 5,
+    "train_loss": 1.3424621904105472,
+    "val_macro_f1": 0.22777777777777777
+   },
+   {
+    "epoch": 6,
+    "train_loss": 1.2463563596993161,
+    "val_macro_f1": 0.2786690433749257
+   },
+   {
+    "epoch": 7,
+    "train_loss": 1.1494773591470997,
+    "val_macro_f1": 0.3418526031102096
+   },
+   {
+    "epoch": 8,
+    "train_loss": 0.9635855527649149,
+    "val_macro_f1": 0.32376283846872084
+   },
+   {
+    "epoch": 9,
+    "train_loss": 0.8957578459678338,
+    "val_macro_f1": 0.31234567901234567
+   }
+  ],
+  "lora_loss_first_last": [
+   0.1475585252046585,
+   0.03986824303865433
+  ],
+  "best_model": "llm_lora",
+  "significance": {
+   "llm_lora_vs_majority": {
+    "b_fixes": 16,
+    "b_breaks": 0,
+    "p_value": 3.0517578125e-05
+   },
+   "llm_lora_vs_keyword": {
+    "b_fixes": 14,
+    "b_breaks": 0,
+    "p_value": 0.0001220703125
+   },
+   "llm_lora_vs_llm_fewshot": {
+    "b_fixes": 29,
+    "b_breaks": 1,
+    "p_value": 5.774199962615967e-08
+   },
+   "llm_lora_vs_tfidf_lr": {
+    "b_fixes": 7,
+    "b_breaks": 4,
+    "p_value": 0.548828125
+   }
+  }
+ },
+ "presenter_type": {
+  "labels": [
+   "clinic_brand",
+   "coach",
+   "doctor",
+   "other",
+   "patient"
+  ],
+  "n_train": 171,
+  "n_val": 37,
+  "n_test": 38,
+  "tfidf_C": 10.0,
+  "encoder_history": [
+   {
+    "epoch": 1,
+    "train_loss": 1.568451007904365,
+    "val_macro_f1": 0.11538461538461538
+   },
+   {
+    "epoch": 2,
+    "train_loss": 1.4896391581373605,
+    "val_macro_f1": 0.3121621621621622
+   },
+   {
+    "epoch": 3,
+    "train_loss": 1.308368754665754,
+    "val_macro_f1": 0.44787644787644787
+   },
+   {
+    "epoch": 4,
+    "train_loss": 1.2514568790357712,
+    "val_macro_f1": 0.45913185913185917
+   },
+   {
+    "epoch": 5,
+    "train_loss": 1.098505211155317,
+    "val_macro_f1": 0.4412121212121212
+   },
+   {
+    "epoch": 6,
+    "train_loss": 1.0931934752659491,
+    "val_macro_f1": 0.45913185913185917
+   }
+  ],
+  "lora_loss_first_last": [
+   0.9272136092185974,
+   0.016785642132163048
+  ],
+  "best_model": "llm_lora",
+  "significance": {
+   "llm_lora_vs_majority": {
+    "b_fixes": 13,
+    "b_breaks": 0,
+    "p_value": 0.000244140625
+   },
+   "llm_lora_vs_keyword": {
+    "b_fixes": 10,
+    "b_breaks": 0,
+    "p_value": 0.001953125
+   },
+   "llm_lora_vs_llm_fewshot": {
+    "b_fixes": 14,
+    "b_breaks": 0,
+    "p_value": 0.0001220703125
+   },
+   "llm_lora_vs_tfidf_lr": {
+    "b_fixes": 5,
+    "b_breaks": 0,
+    "p_value": 0.0625
+   }
+  }
+ }
+}

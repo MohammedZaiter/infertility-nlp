@@ -1,0 +1,12 @@
+{
+  "n": 241,
+  "source": {
+    "whisper": 241
+  },
+  "gate": {
+    "speech": 197,
+    "no_speech": 44
+  },
+  "needs_manual_check": 18,
+  "hallucination_flags": 9
+}

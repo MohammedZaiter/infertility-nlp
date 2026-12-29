@@ -1,0 +1,33 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "infertility-nlp"
+version = "1.0.0"
+description = "Infertility on TikTok: an end-to-end NLP / LLM pipeline (comments, transcription, classifiers, feature extraction, impact analysis)"
+requires-python = ">=3.10"
+readme = "README.md"
+dependencies = [
+  "numpy>=1.26", "pandas>=2.1", "scikit-learn>=1.4", "scipy>=1.11", "statsmodels>=0.14",
+  "matplotlib>=3.9", "pyyaml>=6", "vaderSentiment>=3.3", "openpyxl>=3.1", "emoji>=2.8",
+]
+
+[project.optional-dependencies]
+ml = ["torch>=2.2", "transformers>=4.56", "peft>=0.12", "accelerate>=0.33", "sentencepiece"]
+gpu = ["bitsandbytes>=0.43"]
+audio = ["faster-whisper>=1.0", "av>=12", "nvidia-cublas-cu12; sys_platform == 'linux'"]
+ocr = ["easyocr>=1.7", "opencv-python-headless>=4.9"]
+scrape = ["apify-client>=1.7,<4"]
+dev = ["pytest>=8", "pytest-cov>=5"]
+
+[project.scripts]
+infertility-nlp = "infertility_nlp.pipeline:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
+addopts = "-q"

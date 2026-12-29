@@ -1,0 +1,7 @@
+gold,emotional_support,humor_entertainment,lifestyle_tips,medical_education,personal_story,promotion
+emotional_support,0,0,0,2,0,0
+humor_entertainment,0,0,0,1,0,0
+lifestyle_tips,0,0,1,0,0,0
+medical_education,0,1,0,15,0,0
+personal_story,0,0,0,13,2,1
+promotion,0,0,0,2,0,0
