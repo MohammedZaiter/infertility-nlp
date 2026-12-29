@@ -17,7 +17,8 @@ Team: Ali Tarhini, Mohammad Zaiter, Ali Khalil.
 
 | To see | Open |
 |---|---|
-| The story in 26 slides, with speaker notes | [docs/presentation/Infertility_on_TikTok.pptx](docs/presentation/Infertility_on_TikTok.pptx) |
+| The story in 27 slides, with speaker notes | [docs/presentation/Infertility_on_TikTok.pptx](docs/presentation/Infertility_on_TikTok.pptx) |
+| Every result as an interactive dashboard, with a live try-out | [app/dashboard.py](app/dashboard.py): see [Dashboard](#dashboard) for the two commands that start it |
 | Scores for every model and task | [reports/EVALUATION_REPORT.md](reports/EVALUATION_REPORT.md) ([PDF](reports/EVALUATION_REPORT.pdf)) |
 | What the impact analysis found | [reports/IMPACT_FINDINGS.md](reports/IMPACT_FINDINGS.md) ([PDF](reports/IMPACT_FINDINGS.pdf)) |
 | Each requirement of the brief, with status and evidence | [docs/REQUIREMENTS_CHECKLIST.md](docs/REQUIREMENTS_CHECKLIST.md) |
@@ -27,7 +28,7 @@ Team: Ali Tarhini, Mohammad Zaiter, Ali Khalil.
 | The three QLoRA adapters for Qwen2.5-1.5B-Instruct | [trained_models/](trained_models/) |
 | The 22 medical statements a clinician must still approve | [docs/clinical_review/GUIDELINES_TO_CHECK.xlsx](docs/clinical_review/GUIDELINES_TO_CHECK.xlsx) |
 
-A good reading order: the slides, then the evaluation report, then the code.
+A good reading order: the slides, then the dashboard, then the evaluation report, then the code.
 
 ## Repository layout
 
@@ -119,7 +120,17 @@ text you type. It reads only `results/`, `reports/`, `docs/` and `knowledge/`, s
 .\.venv\Scripts\streamlit run app/dashboard.py
 ```
 
-It opens at `http://localhost:8501`. Add `?page=Impact` (or any page name) to the address to open a page directly.
+| Page | Shows |
+|---|---|
+| Overview | Headline numbers, a clickable pipeline diagram, the main results, downloads of the reports and slides |
+| Task 1 to Task 4 | Scores, charts and confusion tables of each task |
+| Impact | The doctors-against-patients finding, its limits, and the other three questions |
+| Requirements | Every requirement of the brief with its status, as a table you can filter |
+| Try it | A caption or comment you type, analysed live with the matched words highlighted |
+
+It opens at `http://localhost:8501`. Each page has its own address, for example `http://localhost:8501/impact` or
+`http://localhost:8501/try-it`. On the overview, choose a pipeline stage to see what it does; on the Task 3 page,
+click a bar to see where that model is wrong.
 
 ### Useful flags
 

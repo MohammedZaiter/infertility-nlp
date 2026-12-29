@@ -1,0 +1,30 @@
+/* Layout */
+.block-container { max-width: 1180px; padding-top: 4.2rem; }
+
+/* Hero banner on the overview page */
+.hero { background: linear-gradient(120deg, #0e3d7e 0%, #257de0 70%, #519ced 100%); color: #ffffff;
+        border-radius: 18px; padding: 30px 34px; margin-bottom: 6px; box-shadow: 0 8px 24px rgba(14, 61, 126, .18); }
+.hero h1 { color: #ffffff; font-size: 2.2rem; margin: 0 0 6px 0; padding: 0; }
+.hero p { color: #e6f0fd; font-size: 1.02rem; margin: 0 0 16px 0; }
+.hero .chips span { display: inline-block; background: rgba(255, 255, 255, .16); border: 1px solid rgba(255, 255, 255, .28);
+                    border-radius: 999px; padding: 4px 13px; margin: 0 8px 6px 0; font-size: .86rem; }
+
+/* Number tiles */
+[data-testid="stMetric"] { background: #ffffff; box-shadow: 0 1px 3px rgba(25, 25, 25, .06);
+                           transition: transform .15s ease, box-shadow .15s ease; }
+[data-testid="stMetric"]:hover { transform: translateY(-2px); box-shadow: 0 8px 18px rgba(37, 125, 224, .16); }
+[data-testid="stMetricValue"] { color: #0e3d7e; font-weight: 600; }
+
+/* Sidebar menu */
+[data-testid="stSidebarNavLink"] { border-radius: 10px; padding: 7px 10px; margin: 1px 0; transition: background .15s ease; }
+[data-testid="stSidebarNavLink"]:hover { background: #e3edfb; }
+[data-testid="stSidebarNavLink"][aria-current="page"] { background: #d6e6fb; font-weight: 600; }
+.side-card { background: #ffffff; border: 1px solid #dfe5ee; border-radius: 12px; padding: 12px 14px; font-size: .84rem;
+             color: #444444; line-height: 1.5; }
+.side-card b { color: #191919; }
+
+/* Section headings and cards */
+h2, h3 { letter-spacing: -.01em; }
+[data-testid="stVerticalBlockBorderWrapper"] { transition: box-shadow .15s ease; }
+.legend-dot { display: inline-block; width: 10px; height: 10px; border-radius: 3px; margin-right: 6px; }
+.page-foot { color: #888888; font-size: .8rem; border-top: 1px solid #e6eaf0; margin-top: 34px; padding-top: 12px; }

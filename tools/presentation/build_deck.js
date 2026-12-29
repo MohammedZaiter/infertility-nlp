@@ -128,6 +128,16 @@ async function main() {
   });
   text(s, [{ text: "What is still open: ", options: { bold: true, color: C.text2 } }, { text: "all labels were made by AI and no person has checked them. Several classes have only one or two test videos, so the scores are uncertain." }], 0.6, 5.15, 12.1, 1.1, { fontSize: 20 });
 
+  // The dashboard: the same results, interactive, with the two commands that start it
+  s = slide("CONTENT", "The results in this presentation are also in an interactive dashboard",
+    "Everything shown in the following slides can be opened in the dashboard. To start it, open a terminal in the project folder and run the two commands on the slide. The first installs it once; the second starts it and opens the browser at localhost 8501. The dashboard reads the saved results, so it needs no GPU and no private data. Its Try it page runs the word-list methods and the guideline search live; the fine-tuned language models are not loaded there.");
+  rows(s, [["Every result, task by task", "Scores, charts and confusion tables for Tasks 1 to 4, read from the saved results"], ["The findings and the checklist", "The impact questions with their limits, and every requirement of the brief with its status"], ["A live try-out", "Type a caption or a comment and see needs, emotions, clinical terms and claim checks"]], 0.6, 1.9, 6.02, 1.5);
+  card(s, 7.2, 1.85, 5.5, 4.45);
+  text(s, [{ text: "How to run it", options: { bold: true, fontSize: 20, color: C.text2, breakLine: true, paraSpaceAfter: 6 } }, { text: "In a terminal, from the project folder:" }], 7.5, 2.1, 4.9, 0.85);
+  card(s, 7.5, 3.15, 4.9, 1.35, C.text2);
+  text(s, [{ text: 'pip install -e ".[app]"', options: { breakLine: true, paraSpaceAfter: 6 } }, { text: "streamlit run app/dashboard.py" }], 7.72, 3.38, 4.5, 0.95, { fontFace: "Courier New", color: C.background1 });
+  text(s, [{ text: "It opens in the browser at http://localhost:8501", options: { bold: true, color: C.text2, breakLine: true, paraSpaceAfter: 6 } }, { text: "No GPU and no private data are needed: it reads the saved results." }], 7.5, 4.75, 4.9, 1.3);
+
   s = slide("CONTENT", "Infertility affects about one in six people, and many turn to TikTok for answers",
     "The one-in-six figure is from the WHO 2023 prevalence report and is also in the project brief. The brief asks three things: who speaks, which psychosocial needs are addressed, and how reliable the information is.");
   for (let i = 0; i < 6; i++) s.addShape(pres.ShapeType.ellipse, { x: 0.7 + (i % 3) * 1.45, y: 1.95 + Math.floor(i / 3) * 1.45, w: 1.2, h: 1.2, fill: { color: i === 0 ? C.accent2 : C.accent4, transparency: i === 0 ? 0 : 35 }, line: { color: C.background1, width: 0 }, objectName: "Person " + (i + 1) });
