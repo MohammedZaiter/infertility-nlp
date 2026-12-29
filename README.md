@@ -43,6 +43,7 @@ src/infertility_nlp/
   task3_classify/              baselines, encoder, run, second_reading
   task4_features/              lexicons, claims, extract, impact, gap_check
   reporting/                   plots, report
+app/dashboard.py               Streamlit dashboard over the saved results, with a live try-out page
 tests/                         89 tests
 tools/
   collect_tiktok.py            links -> videos.csv, label sheet and sound files
@@ -106,6 +107,19 @@ The report lands in `outputs/reports/EVALUATION_REPORT.md` and the figures in `o
 For the full-size models (Whisper large-v3, XLM-R, QLoRA on Qwen2.5-1.5B), use
 [`notebooks/kaggle_gpu_run.ipynb`](notebooks/kaggle_gpu_run.ipynb) on a free Kaggle T4.
 If Hugging Face downloads stall at 0 bytes, set `HF_HUB_DISABLE_XET=1`.
+
+### Dashboard
+
+A Streamlit app shows the saved results of the real-data run: one page per task, the impact findings, the
+requirements checklist, and a **Try it** page that runs the word-list features and the guideline search on any
+text you type. It reads only `results/`, `reports/`, `docs/` and `knowledge/`, so it needs no GPU and no private data.
+
+```powershell
+.\.venv\Scripts\pip install -e ".[app]"
+.\.venv\Scripts\streamlit run app/dashboard.py
+```
+
+It opens at `http://localhost:8501`. Add `?page=Impact` (or any page name) to the address to open a page directly.
 
 ### Useful flags
 
