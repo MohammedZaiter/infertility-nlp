@@ -1,6 +1,6 @@
 # Requirements checklist
 
-Checked against all 4 pages of `Infertility_NLP_Student_Project.pdf`.
+Checked against all 4 pages of [the brief](brief/Infertility_NLP_Student_Project.pdf).
 **Done** = built and run on the real data. **Partly** = built, but something is missing. **Not done** = no result yet.
 
 ## Task 1: comments
@@ -44,7 +44,7 @@ Checked against all 4 pages of `Infertility_NLP_Student_Project.pdf`.
 | Few-shot, then LoRA | Done | Same Qwen model, few-shot against QLoRA. Needs 0.11 to 0.37, emotions 0.23 to 0.33, stage 0.13 to 0.21, claims 0.35 to 0.26. Simple methods score higher |
 | Evaluate on labelled test data | Partly | 65 test videos, labelled by AI |
 | Search over ESHRE and WHO guidance (optional) | Done | Simple text search over the 22 statements |
-| Answer at least one impact question | Done | Doctors against patients, see `2_report/IMPACT_FINDINGS.md` |
+| Answer at least one impact question | Done | Doctors against patients, see [reports/IMPACT_FINDINGS.md](../reports/IMPACT_FINDINGS.md) |
 
 BERTopic is listed in the suggested tools. It was not used, because no task requires topic modelling.
 
@@ -52,8 +52,8 @@ BERTopic is listed in the suggested tools. It was not used, because no task requ
 
 | Part | Weight | Where | Position today |
 |---|---|---|---|
-| Working code, repeatable pipeline | 30% | `5_code` | Strong: 89 tests, one command, saved settings |
-| Fine-tuned models, Tasks 3 and 4 | 25% | `4_results` | Three QLoRA adapters are saved in `6_trained_models`: two for Task 3, one for Task 4 |
-| Evaluation report | 25% | `2_report` | Complete for today's results; needs labels checked by people |
-| Impact findings | 15% | `2_report` | One question answered clearly, three with their limits |
-| Data handling and ethics | 5% | `5_code/docs` | Done, but **section 8 of the brief is missing from the PDF** |
+| Working code, repeatable pipeline | 30% | [src/](../src/infertility_nlp/), [tests/](../tests/) | Strong: 89 tests, one command, saved settings |
+| Fine-tuned models, Tasks 3 and 4 | 25% | [results/](../results/) | Three QLoRA adapters are saved in [trained_models/](../trained_models/): two for Task 3, one for Task 4 |
+| Evaluation report | 25% | [reports/EVALUATION_REPORT.md](../reports/EVALUATION_REPORT.md) | Complete for today's results; needs labels checked by people |
+| Impact findings | 15% | [reports/IMPACT_FINDINGS.md](../reports/IMPACT_FINDINGS.md) | One question answered clearly, three with their limits |
+| Data handling and ethics | 5% | [ETHICS_AND_DATA_HANDLING.md](ETHICS_AND_DATA_HANDLING.md) | Done, but **section 8 of the brief is missing from the PDF** |
